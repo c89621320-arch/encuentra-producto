@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../data/catalogo.db"
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  sku         String
+  /// SKU en minúsculas: evita duplicados que solo cambian en mayúsculas.
+  skuKey      String   @unique
+  name        String
+  /// Precios en centavos, para no perder exactitud.
+  price       Int
+  finalPrice  Int?
+  stock       Int      @default(0)
+  description String   @default("")
+  category    String   @default("")
+  /// URL completa, "/uploads/archivo" o "/muestras/archivo".
+  image       String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  specs       Spec[]
+}
+
+/// Dispositivos que pidieron ver el catálogo.
+model Access {
+  id        Int      @id @default(autoincrement())
+  name      String
+  tokenHash String   @unique
+  /// pending, approved o rejected
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+}
+
+model Spec {
+  id        Int     @id @default(autoincrement())
+  productId Int
+  position  Int
+  name      String
+  value     String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, position])
+}

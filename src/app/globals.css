@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply min-h-dvh bg-gray-100 text-lg text-gray-900 antialiased;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-green-600);
+    outline-offset: 2px;
+  }
+  dialog {
+    margin: auto;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl bg-white shadow-sm ring-1 ring-black/5;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-lg font-semibold transition-colors disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-green-700 text-white hover:bg-green-800;
+  }
+  .btn-dark {
+    @apply bg-black text-white hover:bg-gray-800;
+  }
+  .btn-light {
+    @apply bg-white text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50;
+  }
+  .btn-danger {
+    @apply bg-red-700 text-white hover:bg-red-800;
+  }
+  .input {
+    @apply block min-h-12 w-full rounded-xl border border-gray-400 bg-white px-4 py-2 text-lg text-gray-900 placeholder:text-gray-500 focus:border-green-700 focus:ring-2 focus:ring-green-700/30 focus:outline-none aria-invalid:border-red-600 aria-invalid:ring-red-600/30;
+  }
+}
